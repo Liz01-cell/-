@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Где нас найти? — КомиксХаб</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .hero-contact {
+    background: linear-gradient(rgba(233, 10, 214, 0.5), rgba(224, 173, 173, 0.5)),
+                url('images/85b5dd6f-09d6-461d-968c-ac2d69fc305b.jpeg') no-repeat center center;
+    background-size: cover;
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+    margin: 20px 0;
+        }
+
+        .hero-contact h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 50px 0;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .contact-info, .contact-map {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .contact-info h2, .contact-map h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        .contact-details {
+            font-size: 1.1rem;
+            line-height: 2;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            width: 36px;
+            height: 36px;
+            background: #3498db;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+
+        .contact-text h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.2rem;
+            color: #2c3e50;
+        }
+
+        .contact-text p, .contact-text a {
+            margin: 0;
+            color: #555;
+            text-decoration: none;
+        }
+
+        .contact-text a:hover {
+            text-decoration: underline;
+            color: #e74c3c;
+        }
+
+        /* Имитация карты */
+        .map-placeholder {
+            width: 100%;
+            height: 400px;
+            background: #e9ecef;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #6c757d;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-placeholder::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('https://via.placeholder.com/600x400/e0e0e0/666666?text=Карта+местоположения') no-repeat center center;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .map-marker {
+            position: relative;
+            z-index: 2;
+            background: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            margin-top: -20px;
+        }
+
+        .working-hours {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .working-hours h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .working-hours ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        .working-hours li {
+            padding: 6px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .working-hours li:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">КомиксХаб</div>
+            <nav>
+                <ul>
+                    <li><a href="ibdex.html">Главная</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="contact.html">Где нас найти?</a></li>
+                    <li><a href="login.html">Вход</a></li>
+                    <li><a href="register.html">Регистрация</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-contact">
+        <h1>Где нас найти?</h1>
+        <p>Мы всегда рядом — в реальности и онлайн</p>
+    </section>
+
+    <section class="container">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h2>Контактная информация</h2>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <h3>Адрес</h3>
+                            <p>г. Москва, ул. Комиксовая, д. 42, ТЦ «Галактика», 3 этаж, пав. 17</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-text">
+                            <h3>Телефон</h3>
+                            <p><a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-text">
+                            <h3>Email</h3>
+                            <p><a href="mailto:info@funnycomics.ru">info@funnycomics.ru</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div class="contact-text">
+                            <h3>Время работы</h3>
+                            <p>Пн–Сб: 10:00–21:00<br>Вс: 11:00–19:00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="working-hours">
+                    <h3>Режим работы</h3>
+                    <ul>
+                        <li>Понедельник — 10:00–21:00</li>
+                        <li>Вторник — 10:00–21:00</li>
+                        <li>Среда — 10:00–21:00</li>
+                        <li>Четверг — 10:00–21:00</li>
+                        <li>Пятница — 10:00–22:00</li>
+                        <li>Суббота — 10:00–22:00</li>
+                        <li>Воскресенье — 11:00–19:00</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="contact-map">
+                <h2>Наше расположение</h2>
+                <div class="map-placeholder">
+                    <div class="map-marker">КомиксХаб</div>
+                    <p>ТЦ «Галактика», 3 этаж</p>
+                </div>
+                <p style="text-align: center; margin-top: 15px; font-size: 0.95rem; color: #777;">
+                    Для навигации используйте Яндекс.Карты или Google Maps — введите адрес в поиск.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Funny Comics Land. Все права защищены.</p>
+        <p>Контакты: info@funnycomics.ru | +7 (XXX) XXX-XX-XX</p>
+    </footer>
+
+</body>
+</html>

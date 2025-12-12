@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас — КомиксХаб</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Стили для слайдера */
+        .hero-about {
+            
+    background: linear-gradient(rgba(233, 10, 214, 0.5), rgba(224, 173, 173, 0.5)),
+                url('images/85b5dd6f-09d6-461d-968c-ac2d69fc305b.jpeg') no-repeat center center;
+    background-size: cover;
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+    margin: 20px 0;
+
+        }
+
+        .hero-about h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .hero-about p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+            font-weight: 300;
+        }
+
+        .slogan {
+            font-style: italic;
+            font-size: 1.3rem;
+            color: #ffd700;
+            margin-top: 20px;
+        }
+
+        /* Контент "О нас" */
+        .about-content {
+            max-width: 800px;
+            margin: 50px auto;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .about-content h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+        }
+
+        /* Слайдер "Новинки" */
+        .slider-section {
+            margin: 60px 0;
+        }
+
+        .slider-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        /* Простой "слайдер" (стационарная сетка, имитирующая слайдер) */
+        .slider-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .slider-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .slider-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .slider-image {
+            width: 100%;
+            height: 180px;
+            background-color: #eee;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slider-info {
+            padding: 15px;
+        }
+
+        .slider-info h3 {
+            font-size: 1.1rem;
+            margin: 0 0 8px 0;
+        }
+
+        .slider-info .price {
+            font-weight: bold;
+            color: #e74c3c;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">КомиксХаб</div>
+            <nav>
+                <ul>
+                    <li><a href="ibdex.html">Главная</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="contact.html">Где нас найти?</a></li>
+                    <li><a href="login.html">Вход</a></li>
+                    <li><a href="register.html">Регистрация</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-about">
+        <h1>КомиксХаб</h1>
+        <p>Интернет-магазин комиксов для настоящих ценителей жанра</p>
+        <div class="slogan">«Герои живут в каждом из нас»</div>
+    </section>
+
+    <section class="container">
+        <div class="about-content">
+            <h2>Немного о нас</h2>
+            <p>
+                Мы — команда энтузиастов, объединённых любовью к комиксам. Наш магазин начал свою историю в 2020 году как небольшой стенд на книжной ярмарке. Сегодня мы гордимся тем, что поставляем издания от ведущих мировых издательств: Marvel, DC, Dark Horse, Image Comics и многих других.
+            </p>
+            <p>
+                Все комиксы проходят тщательную проверку на подлинность и сохранность. Мы работаем напрямую с дистрибьюторами, чтобы предлагать вам лучшие цены и оперативную доставку по всей России.
+            </p>
+            <p>
+                Наша миссия — сделать мир комиксов доступным каждому. Неважно, фанат ли вы «Мстителей» с детства или только начинаете погружаться в «Вселенную DC» — у нас вы найдёте то, что ищете.
+            </p>
+        </div>
+    </section>
+
+    <!-- Слайдер "Новинки компании" -->
+    <section class="container slider-section">
+        <h2 class="slider-title">Новинки компании</h2>
+        <div class="slider-grid">
+            <div class="slider-card">
+                <div class="slider-image" style="background-image: url('images/spiderman-new-day.jpg');"></div>
+                <div class="slider-info">
+                    <h3>Человек-паук: Новый день</h3>
+                    <div class="price">1200 ₽</div>
+                </div>
+            </div>
+            <div class="slider-card">
+                <div class="slider-image" style="background-image: url('images/batman-dark-knight.jpg');"></div>
+                <div class="slider-info">
+                    <h3>Бэтмен: Безумие</h3>
+                    <div class="price">1600 ₽</div>
+                </div>
+            </div>
+            <div class="slider-card">
+                <div class="slider-image" style="background-image: url('images/hulk-destroyer.jpg');"></div>
+                <div class="slider-info">
+                    <h3>Звёздные войны: Скайуокер</h3>
+                    <div class="price">1350 ₽</div>
+                </div>
+            </div>
+            <div class="slider-card">
+                <div class="slider-image" style="background-image: url('images/starwars-episode1.jpg');"></div>
+                <div class="slider-info">
+                    <h3>Железный человек: Возрождение</h3>
+                    <div class="price">1100 ₽</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Funny Comics Land. Все права защищены.</p>
+        <p>Контакты: info@funnycomics.ru | +7 (XXX) XXX-XX-XX</p>
+    </footer>
+
+</body>
+</html>

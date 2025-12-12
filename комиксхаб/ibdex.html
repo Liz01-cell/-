@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КомиксХаб</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header>
+    <div class="header-content">
+        
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Funny Comics Land">
+        </a>
+        <div class="logo"><a href="index.html"></a>КомиксХаб</div>
+        <nav>
+            <ul>
+                <li><a href="ibdex.html">Главная</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="contact.html">Где нас найти?</a></li>
+                    <li><a href="login.html">Вход</a></li>
+                    <li><a href="register.html">Регистрация</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <!-- Главный баннер -->
+<section class="hero" style="background: linear-gradient(rgba(233, 10, 214, 0.5), rgba(224, 173, 173, 0.5)),
+                url('images/85b5dd6f-09d6-461d-968c-ac2d69fc305b.jpeg') no-repeat center center;
+    background-size: cover;
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+    margin: 20px 0;">
+    <h1>Добро пожаловать в КомиксХаб!</h1>
+    <p>Лучшие комиксы Marvel, DC и других издательств для настоящих фанатов.</p>
+    <a href="catalog.html" class="btn">Перейти в каталог</a>
+</section>
+
+    <!-- Новинки -->
+    <section class="container">
+        <h2 class="section-title">Новинки компании</h2>
+        <div class="products-grid">
+            <!-- Товар 1 -->
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('images/spiderman-new-day.jpg');"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Человек-паук: Новый день</h3>
+                    <p class="product-price">1200 ₽</p>
+                    <button class="add-to-cart">В корзину</button>
+                </div>
+            </div>
+            <!-- Товар 2 -->
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('images/batman-dark-knight.jpg');"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Бэтмен: Темный рыцарь</h3>
+                    <p class="product-price">1500 ₽</p>
+                    <button class="add-to-cart">В корзину</button>
+                </div>
+            </div>
+            <!-- Товар 3 -->
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('images/hulk-destroyer.jpg');"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Халк: Разрушитель<br><br></h3>
+                    <p class="product-price">1100 ₽</p>
+                    <button class="add-to-cart">В корзину</button>
+                </div>
+            </div>
+            <!-- Товар 4 -->
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('images/starwars-episode1.jpg');"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Звездные войны: Эпизод I</h3>
+                    <p class="product-price">1300 ₽</p>
+                    <button class="add-to-cart">В корзину</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Админская панель (скрыта) -->
+    <section class="container admin-panel">
+        <h3>Административная панель</h3>
+        <p>Это место для управления товарами, категориями и заказами. Доступно только администратору.</p>
+        <p><strong>Логин:</strong> admin | <strong>Пароль:</strong> admin44</p>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <p>&copy; 2025 Funny Comics Land. Все права защищены.</p>
+        <p>Контакты: info@funnycomics.ru | +7 (XXX) XXX-XX-XX</p>
+    </footer>
+
+</body>
+</html>

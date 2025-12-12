@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог — КомиксХаб</title>
+    <style>
+        /* ===== Базовые стили ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== Шапка ===== */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #34495e;
+        }
+
+        /* ===== Заголовок раздела ===== */
+        .section-title {
+            text-align: center;
+            margin: 40px 0 30px;
+            font-size: 2.2rem;
+            color: #2c3e50;
+        }
+
+        /* ===== Блок фильтров с фоновой картинкой ===== */
+        .filters-section {
+            position: relative;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .filters-bg {
+            background: url('images/36e6262dbbc296897b9d08c2b44c2faf.jpg') no-repeat center center;
+            background-size: cover;
+            height: 520px;
+            position: relative;
+        }
+
+        .filters-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            text-align: center;
+            color: white;
+        }
+
+        .filters-content {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .filters-content h2 {
+            font-size: 1.9rem;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+        }
+
+        /* ===== Форма фильтров (поверх фона) ===== */
+        .filters-form {
+            height: 400px;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            color: #2c3e50;
+        }
+
+        .filter-group {
+            margin-bottom: 22px;
+        }
+
+        .filter-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 1.05rem;
+        }
+
+        /* ===== Категории — по центру ===== */
+        .filter-controls.categories {
+            justify-content: center;
+        }
+
+        .category-btn {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+            min-width: 100px;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        /* ===== Год и цена — в строку ===== */
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-end;
+        }
+
+        .filter-col {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        select,
+        input[type="number"] {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            background: white;
+            color: #333;
+        }
+
+        .price-label {
+            font-weight: bold;
+            margin-right: 8px;
+            white-space: nowrap;
+        }
+
+        .price-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        input[type="number"] {
+            width: 110px;
+            text-align: center;
+        }
+
+        /* ===== Товары ===== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background-color: #f0f0f0;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin: 0 0 8px 0;
+            color: #2c3e50;
+        }
+
+        .product-meta {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #e74c3c;
+            margin: 10px 0;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 10px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #27ae60;
+        }
+
+        /* ===== Подвал ===== */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* ===== Имитация фильтра (без JS) ===== */
+        #marvel:target ~ .container .product-card:not(.marvel),
+        #dc:target ~ .container .product-card:not(.dc),
+        #other:target ~ .container .product-card:not(.other) {
+            display: none !important;
+        }
+
+        /* ===== Адаптивность ===== */
+        @media (max-width: 768px) {
+            .filters-bg { height: 220px; }
+            .filters-content h2 { font-size: 1.5rem; }
+            .filter-row { flex-direction: column; gap: 15px; }
+            .filter-col { min-width: 100%; }
+            .products-grid { grid-template-columns: 1fr; }
+            .header-content { flex-direction: column; gap: 10px; }
+            nav ul { flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">КомиксХаб</div>
+            <nav>
+                <ul>
+                    <li><a href="ibdex.html">Главная</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="contact.html">Где нас найти?</a></li>
+                    <li><a href="login.html">Вход</a></li>
+                    <li><a href="register.html">Регистрация</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="section-title">Каталог комиксов</h1>
+
+        <!-- Блок с фоновой картинкой -->
+        <section class="filters-section">
+            <div class="filters-bg">
+                <div class="filters-overlay">
+                    <div class="filters-content">
+                        <h2>Найдите свои любимые комиксы</h2>
+                        <div class="filters-form">
+                            <!-- Категории (по центру!) -->
+                            <div class="filter-group">
+                                <label>Категория:</label>
+                                <div class="filter-controls categories">
+                                    <a href="#all" class="category-btn active">Все</a>
+                                    <a href="#marvel" class="category-btn">Marvel</a>
+                                    <a href="#dc" class="category-btn">DC</a>
+                                    <a href="#other" class="category-btn">Other</a>
+                                </div>
+                            </div>
+
+                            <!-- Год выпуска -->
+                            <div class="filter-group">
+                                <label>Год выпуска:</label>
+                                <select>
+                                    <option>Любой</option>
+                                    <option>2022</option>
+                                    <option>2023</option>
+                                    <option>2024</option>
+                                    <option>2025</option>
+                                </select>
+                            </div>
+
+                            <!-- Цена (чётко видна!) -->
+                            <div class="filter-group">
+                                <label>Цена:</label>
+                                <div class="price-controls">
+                                    <span class="price-label">от</span>
+                                    <input type="number" placeholder="0" min="0">
+                                    <span class="price-label">до</span>
+                                    <input type="number" placeholder="5000" min="0">
+                                    <span class="price-label">₽</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Товары -->
+        <section class="products-grid">
+            <div class="product-card marvel">
+                <div class="product-image" style="background-image: url('images/spiderman-new-day.jpg');"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Человек-паук: Новый день</h3>
+                    <div class="product-meta">Marvel · 2025</div>
+                    <p class="product-price">1200 ₽</p>
+                    <button class="add-to-cart">В корзину</button>
+                </div>
+            </div>
+
+            <div class="product-card dc">
+                <div class="product-image" style="background-image: url('images/batman-dark-knight.jpg');"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Бэтмен: Темный рыцарь</h3>
+                    <div class="product-meta">DC · 2024</div>
+                    <p class="product-price">1500 ₽</p>
+                    <button class="add-to-cart">В корзину</button>
+                </div>
+            </div>
+
+            <div class="product-card other">
+                <div class="product-image" style="background-image: url('images/hulk-destroyer.jpg');"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Звёздные войны: Скайуокер</h3>
+                    <div class="product-meta">Other · 2023</div>
+                    <p class="product-price">1350 ₽</p>
+                    <button class="add-to-cart">В корзину</button>
+                </div>
+            </div>
+
+            <div class="product-card marvel">
+                <div class="product-image" style="background-image: url('images/starwars-episode1.jpg');"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Железный человек: Возрождение</h3>
+                    <div class="product-meta">Marvel · 2024</div>
+                    <p class="product-price">1100 ₽</p>
+                    <button class="add-to-cart">В корзину</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Якоря для фильтра -->
+    <span id="all"></span>
+    <span id="marvel"></span>
+    <span id="dc"></span>
+    <span id="other"></span>
+
+    <footer>
+        <p>&copy; 2025 КомиксХаб. Все права защищены.</p>
+    </footer>
+
+</body>
+</html>
